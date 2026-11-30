@@ -31,7 +31,7 @@ describe('auth: integración del cliente con la API REST', () => {
     expect(resultado).toEqual({ ok: true, user: usuario });
     expect(fetchSpy).toHaveBeenCalled();
     const [url, opciones] = fetchSpy.calls.mostRecent().args;
-    expect(url).toBe('/api/auth/login');
+    expect(url).toBe('/api/v1/auth/login');
     expect(opciones.method).toBe('POST');
     expect(JSON.parse(opciones.body)).toEqual({
       correo: 'caro@gmail.com',

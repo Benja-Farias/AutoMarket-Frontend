@@ -9,7 +9,7 @@ export async function api(path, options = {}, retry = true) {
   const headers = { ...options.headers };
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
-  const response = await fetch(`/api${path}`, { ...options, headers, credentials: 'same-origin' });
+  const response = await fetch(`/api/v1${path}`, { ...options, headers, credentials: 'same-origin' });
   if (response.status === 401 && retry && !path.startsWith('/auth/')) {
     try {
       const refreshed = await api('/auth/refresh', { method: 'POST' }, false);
