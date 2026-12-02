@@ -15,7 +15,7 @@ export function useVehicles() {
         nombre: `${v.marca} ${v.modelo} ${v.anio}`,
         detalle: `${v.transmision} • ${formatNumber(v.km)} km • ${v.combustible}`,
         imagenCodigo: v.imagen,
-        imagen: imagenes[v.imagen] || imagenes.auto1,
+        imagen: v.imagenes?.[0] || imagenes[v.imagen] || imagenes.auto1,
       })));
       setError('');
     } catch (e) { setError(e.message); }

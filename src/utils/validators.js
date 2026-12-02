@@ -45,10 +45,11 @@ export function validateLogin({ correo, password }) {
   };
 }
 
-export function validateSignup({ nombre, correo, password }) {
+export function validateSignup({ nombre, correo, password, telefono }) {
   return {
     nombre: validateName(nombre),
     correo: correoSimple(correo),
+    telefono: !telefono?.trim() ? "El teléfono es obligatorio." : !/^\+?[0-9 ]{8,18}$/.test(telefono.trim()) ? "Ingresa un teléfono válido." : "",
     password: !password ? 'La contraseña es obligatoria.' : password.length < 8 ? 'La contraseña debe tener al menos 8 caracteres.' : '',
   };
 }

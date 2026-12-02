@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { formatPrice } from '../utils/format.js';
 
 export default function CarCard({ producto, mostrarEstado = false, onVerDetalle = () => { } }) {
@@ -12,9 +13,9 @@ export default function CarCard({ producto, mostrarEstado = false, onVerDetalle 
         <h5 className="card-title">{nombre}</h5>
         <p className="card-text text-muted small">{detalle}</p>
         <h6 className="text-primary fw-bold fs-5 mt-auto">{formatPrice(precio)}</h6>
-        <button type="button" className="btn btn-outline-primary w-100 mt-2" onClick={() => onVerDetalle(producto)}>
+        <Link className="btn btn-outline-primary w-100 mt-2" to={`/vehiculos/${encodeURIComponent(producto.id)}`}>
           Ver detalles
-        </button>
+        </Link>
       </div>
     </div>
   );

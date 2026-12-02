@@ -10,8 +10,8 @@ function store(auth) {
   window.dispatchEvent(new Event('automarket:session'));
   return auth.user;
 }
-export async function registerUser({ nombre, correo, password }) {
-  const result = await api('/auth/register', { method: 'POST', body: JSON.stringify({ nombre, correo, password }) });
+export async function registerUser({ nombre, correo, password, telefono }) {
+  const result = await api('/auth/register', { method: 'POST', body: JSON.stringify({ nombre, correo, password, telefono }) });
   return { ok: true, user: store(result) };
 }
 export async function loginUser(correo, password) {

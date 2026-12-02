@@ -7,9 +7,9 @@ import ContactPage from './pages/PaginaContacto.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/PaginaRegistro.jsx';
 import PaginaMiCuenta from './pages/PaginaMiCuenta.jsx';
+import PaginaVehiculoDetalle from './pages/PaginaVehiculoDetalle.jsx';
 
 function NavigateToGestion() {
-  // Compatibilidad con marcadores antiguos: no duplicar el CRUD dentro de React.
   useEffect(() => { window.location.replace('/gestion/'); }, []);
   return <p className="container my-5">Abriendo el panel de gestión…</p>;
 }
@@ -30,6 +30,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogo" element={<CatalogPage />} />
+          <Route path="/vehiculos/:id" element={<PaginaVehiculoDetalle />} />
           <Route path="/contacto" element={<ContactPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<SignupPage />} />

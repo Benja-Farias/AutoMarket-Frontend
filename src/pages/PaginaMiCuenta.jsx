@@ -15,8 +15,8 @@ export default function PaginaMiCuenta() {
             <dd className="col-sm-8">{usuario.nombre}</dd>
             <dt className="col-sm-4">Correo electrónico</dt>
             <dd className="col-sm-8">{usuario.correo}</dd>
-            <dt className="col-sm-4">Rol</dt>
-            <dd className="col-sm-8">{usuario.rol === 'ADMIN' ? 'Administrador' : 'Cliente'}</dd>
+            <dt className="col-sm-4">Teléfono</dt>
+            <dd className="col-sm-8">{usuario.telefono || 'No registrado'}</dd>
           </dl>
         </div>
       </section>
